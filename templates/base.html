@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Youth Voice 2027</title>
+  <link href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark navy">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">Youth Voice 2027</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="menu">
+        <div class="navbar-nav">
+          {% for url, label in [("/about", "About"), ("/how-it-works", "How it works"), ("/privacy", "Privacy"), ("/contact", "Contact"), ("/submit", "Share your voice")] %}
+          <a class="nav-link" href="{{ url }}">{{ label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </nav>
+  {% block content %}{% endblock %}
+  <footer class="navy py-4 mt-5">
+    <div class="container">
+      <p class="mb-1">Youth Voice 2027: a proposed student project for the Press Network of Pakistan (PNP). Not an official or endorsed PNP service.</p>
+      <p class="mb-0">Contact: bc260409981mja@vu.edu.pk | <a class="link-light" href="/privacy">Privacy</a></p>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

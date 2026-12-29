@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container py-4" style="max-width: 760px">
+  <p><a href="/admin/submissions">Back to list</a></p>
+  <h1 class="h3">{{ item.issue_title }}</h1>
+  <p>{{ item.category }} | {{ item.province }} | {{ item.city or "City not saved" }} | Age {{ item.age_group }}</p>
+  <p>Reference: {{ item.reference_id }} | {{ item.created_at }} UTC | Status: <strong>{{ item.status }}</strong></p>
+  <p style="white-space: pre-wrap">{{ item.description }}</p>
+  <h2 class="h5">Suggested solution</h2>
+  <p>{{ item.solution or "None" }}</p>
+  <div class="alert alert-warning">Unverified. Verify independently before any news use.</div>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for status in statuses %}<button class="btn btn-outline-primary me-2" name="status" value="{{ status }}">{{ status|capitalize }}</button>{% endfor %}
+  </form>
+</main>
+{% endblock %}

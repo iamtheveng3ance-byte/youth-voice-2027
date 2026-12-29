@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container py-4" style="max-width: 760px">
+{% if page == "about" %}
+  <h1 class="h2">About us</h1>
+  <p>Youth Voice 2027 is a proposed platform for young people aged 15–29 across Pakistan. It was designed as an internship project so that youth concerns can be collected and studied in one place.</p>
+  <p>Its objectives are to hear concerns, find common topics and support awareness work and journalism. Every claim must be independently verified before publication.</p>
+{% elif page == "how-it-works" %}
+  <h1 class="h2">How it works</h1>
+  <ol><li>Visit the website.</li><li>Select an issue category.</li><li>Complete the form without your name.</li><li>Submit the issue.</li><li>Moderators review submissions.</li><li>Combined data may be used for awareness and reporting.</li></ol>
+{% elif page == "privacy" %}
+  <h1 class="h2">Privacy policy (draft)</h1>
+  <p><b>Collected:</b> category, province, city or district (not saved for ages 15–17), age group, title, description, optional solution, consent and time. We do not ask for name, phone, email or CNIC.</p>
+  <p><b>Purpose and storage:</b> to study youth concerns. Data is stored in a database that authorised administrators can read and moderate.</p>
+  <p><b>Retention:</b> proposed limit of 12 months, then manual deletion, subject to approval.</p>
+  <p><b>Limits:</b> hosting and server logs may process technical data such as IP addresses, so absolute anonymity is not promised.</p>
+  <p><b>Questions or deletion requests:</b> write to bc260409981mja@vu.edu.pk with your reference ID.</p>
+  <p>This is not a medical, counselling or emergency service. If you face urgent risk, seek qualified local help.</p>
+{% else %}
+  <h1 class="h2">Contact</h1>
+  <p>Email: bc260409981mja@vu.edu.pk<br>Phone: 0314 6660414<br>Student contact: Mohsin Javed, Virtual University of Pakistan.</p>
+{% endif %}
+</main>
+{% endblock %}

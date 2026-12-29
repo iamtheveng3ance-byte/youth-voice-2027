@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="navy hero">
+  <div class="container">
+    <h1>Your Voice Matters. Your Issues Deserve Attention.</h1>
+    <p class="lead">A digital platform for young people aged 15–29 across all of Pakistan.</p>
+    <a class="btn btn-teal btn-lg" href="/submit">Share your voice</a>
+  </div>
+</header>
+<main class="container">
+  <section class="pt-5">
+    <h2>Explore youth issues</h2>
+    <div class="row g-3">
+      {% for name, text in categories %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card issue-card h-100 p-3"><h3 class="h5">{{ name }}</h3><p class="mb-0">{{ text }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="pt-5">
+    <h2>Voices so far</h2>
+    {% if total %}<p>{{ total }} approved submissions from {{ provinces }} provinces and regions.</p>
+    {% else %}<p>No approved submissions yet.</p>{% endif %}
+  </section>
+  <section class="pt-5">
+    <h2>How it works</h2>
+    <p>Choose a category, describe your concern and submit it without giving your name. Moderators review it and look for common concerns.</p>
+  </section>
+</main>
+{% endblock %}

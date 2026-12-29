@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container py-4">
+  <h1 class="h3">Admin dashboard</h1>
+  <p>Signed in as {{ username }}</p>
+  <div class="row g-2 mb-3">
+    {% for label, number in [("Total", status.values()|sum), ("Pending", status.get("pending", 0)), ("Approved", status.get("approved", 0)), ("Rejected", status.get("rejected", 0))] %}
+    <div class="col-6 col-md-3"><div class="card issue-card p-3">{{ label }}<strong class="fs-3">{{ number }}</strong></div></div>
+    {% endfor %}
+  </div>
+  <a class="btn btn-teal" href="/admin/submissions">View submissions</a>
+  <a class="btn btn-outline-primary" href="/admin/export">Export CSV</a>
+  <form class="d-inline" method="post" action="/admin/logout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-outline-secondary">Log out</button>
+  </form>
+  <div class="row g-4 mt-2" id="charts"></div>
+</main>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script>
+  const data = {{ charts|tojson }};
+  const list = [["category", "bar", "Submissions by category"], ["category", "doughnut", "Category distribution"],
+                ["province", "bar", "By province"], ["city", "bar", "By city or district"],
+                ["age", "doughnut", "By age group"], ["date", "line", "Submissions over time"]];
+  const colors = ["#0b2545", "#087e8b", "#13b5c8", "#5b7db1", "#8ecfd4", "#344e73", "#b6c6de", "#56a3a6"];
+  for (const [key, type, title] of list) {
+    const box = document.createElement("div");
+    box.className = "col-lg-6";
+    const canvas = document.createElement("canvas");
+    box.append(canvas);
+    document.getElementById("charts").append(box);
+    new Chart(canvas, {
+      type: type,
+      data: { labels: Object.keys(data[key]),
+              datasets: [{ label: title, data: Object.values(data[key]), backgroundColor: colors }] },
+      options: { plugins: { title: { display: true, text: title } } }
+    });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container py-5" style="max-width: 420px">
+  <h1 class="h3">Admin login</h1>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="form-label" for="username">Username</label>
+    <input class="form-control mb-3" id="username" name="username" required>
+    <label class="form-label" for="password">Password</label>
+    <input class="form-control mb-3" id="password" name="password" type="password" required>
+    <button class="btn btn-teal">Log in</button>
+  </form>
+</main>
+{% endblock %}
